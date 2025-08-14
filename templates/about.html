@@ -1,0 +1,380 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% load static %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0"><i class="fas fa-info-circle me-2"></i> About DocWise</h4>
+                </div>
+                <div class="card-body">
+                    <div class="text-center mb-4">
+                        <img src="{% static 'images/docwise.svg' %}" alt="DocWise Logo" height="80" class="mb-3">
+                        <h2 class="fw-bold">Smart Studying with AI</h2>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h5 class="fw-bold">Our Mission</h5>
+                        <p>DocWise leverages artificial intelligence to transform how students and professionals learn from documents. We automate the creation of study materials so you can focus on understanding and retention.</p>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h5 class="fw-bold">How It Works</h5>
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="p-3 border rounded-3 h-100">
+                                    <div class="d-flex align-items-center mb-2">
+                                        <div class="bg-primary bg-opacity-10 text-primary rounded-circle p-2 me-3">
+                                            <i class="fas fa-upload fa-lg"></i>
+                                        </div>
+                                        <h6 class="mb-0">Upload</h6>
+                                    </div>
+                                    <p class="mb-0">Upload your PDF, Word document, or text file containing the material you need to study.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="p-3 border rounded-3 h-100">
+                                    <div class="d-flex align-items-center mb-2">
+                                        <div class="bg-primary bg-opacity-10 text-primary rounded-circle p-2 me-3">
+                                            <i class="fas fa-brain fa-lg"></i>
+                                        </div>
+                                        <h6 class="mb-0">AI Processing</h6>
+                                    </div>
+                                    <p class="mb-0">Our advanced AI analyzes the content to identify key concepts and important information.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="p-3 border rounded-3 h-100">
+                                    <div class="d-flex align-items-center mb-2">
+                                        <div class="bg-primary bg-opacity-10 text-primary rounded-circle p-2 me-3">
+                                            <i class="fas fa-graduation-cap fa-lg"></i>
+                                        </div>
+                                        <h6 class="mb-0">Get Materials</h6>
+                                    </div>
+                                    <p class="mb-0">Receive customized flashcards, practice questions, and a comprehensive summary.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="p-3 border rounded-3 h-100">
+                                    <div class="d-flex align-items-center mb-2">
+                                        <div class="bg-primary bg-opacity-10 text-primary rounded-circle p-2 me-3">
+                                            <i class="fas fa-chart-line fa-lg"></i>
+                                        </div>
+                                        <h6 class="mb-0">Study Smarter</h6>
+                                    </div>
+                                    <p class="mb-0">Use the generated materials to study more efficiently and retain information better.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h5 class="fw-bold">Technology</h5>
+                        <p>DocWise uses state-of-the-art natural language processing (NLP) and machine learning algorithms to understand document content and generate high-quality study materials. Our system is constantly improving to provide more accurate and useful outputs.</p>
+                        
+                        <div class="d-flex flex-wrap gap-2 mt-3">
+                            <span class="badge bg-primary bg-opacity-10 text-primary py-2 px-3">
+                                <i class="fas fa-robot me-1"></i> AI-Powered
+                            </span>
+                            <span class="badge bg-primary bg-opacity-10 text-primary py-2 px-3">
+                                <i class="fas fa-bolt me-1"></i> Fast Processing
+                            </span>
+                            <span class="badge bg-primary bg-opacity-10 text-primary py-2 px-3">
+                                <i class="fas fa-lock me-1"></i> Secure
+                            </span>
+                            <span class="badge bg-primary bg-opacity-10 text-primary py-2 px-3">
+                                <i class="fas fa-sync-alt me-1"></i> Continuous Updates
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <h5 class="fw-bold">Built on Great Foundations, Designed for Better Learning</h5>
+                        <p>FlashMind is powered by cutting-edge AI technology, including models from <strong>OpenAI</strong> and other leading providers. While we're grateful for these amazing foundational tools, we've built something specifically for <strong>document-driven learning</strong> that goes far beyond general-purpose chatbots.</p>
+                        
+                        <div class="row g-4 mt-3">
+                            <!-- Card 1 -->
+                            <div class="col-md-6">
+                                <div class="p-3 border rounded-3 h-100 bg-light">
+                                    <div class="d-flex align-items-center mb-2">
+                                        <div class="bg-success bg-opacity-10 text-success rounded-circle p-2 me-3">
+                                            <i class="fas fa-file-alt fa-lg"></i>
+                                        </div>
+                                        <h6 class="mb-0">Document-Specific Analysis</h6>
+                                    </div>
+                                    <p class="mb-0">
+                                        <small>
+                                            While ChatGPT excels at conversation, DocWise specializes in analyzing <strong>your actual documents</strong> to generate 
+                                            summaries, flashcards, and questions tailored to your material's specific context and content.
+                                        </small>
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <!-- Card 2 -->
+                            <div class="col-md-6">
+                                <div class="p-3 border rounded-3 h-100 bg-light">
+                                    <div class="d-flex align-items-center mb-2">
+                                        <div class="bg-success bg-opacity-10 text-success rounded-circle p-2 me-3">
+                                            <i class="fas fa-graduation-cap fa-lg"></i>
+                                        </div>
+                                        <h6 class="mb-0">Academic-First Design</h6>
+                                    </div>
+                                    <p class="mb-0">
+                                        <small>
+                                            Built specifically for <strong>students and researchers</strong>. Every feature is optimized for learning: 
+                                            spaced repetition flashcards, academic-style summaries, and exam-focused practice questions.
+                                        </small>
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <!-- Card 3 -->
+                            <div class="col-md-6">
+                                <div class="p-3 border rounded-3 h-100 bg-light">
+                                    <div class="d-flex align-items-center mb-2">
+                                        <div class="bg-success bg-opacity-10 text-success rounded-circle p-2 me-3">
+                                            <i class="fas fa-play-circle fa-lg"></i>
+                                        </div>
+                                        <h6 class="mb-0">Interactive Study Tools</h6>
+                                    </div>
+                                    <p class="mb-0">
+                                        <small>
+                                            Go beyond text responses with <strong>interactive flashcards</strong>, self-testing quizzes, and navigable summaries. 
+                                            Active recall and spaced repetition beat passive Q&A every time.
+                                        </small>
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <!-- Card 4 -->
+                            <div class="col-md-6">
+                                <div class="p-3 border rounded-3 h-100 bg-light">
+                                    <div class="d-flex align-items-center mb-2">
+                                        <div class="bg-success bg-opacity-10 text-success rounded-circle p-2 me-3">
+                                            <i class="fas fa-download fa-lg"></i>
+                                        </div>
+                                        <h6 class="mb-0">Study-Ready Exports</h6>
+                                    </div>
+                                    <p class="mb-0">
+                                        <small>
+                                            Get professionally formatted <strong>Word/PDF downloads</strong> of your study materials. 
+                                            No more copying and pasting from chat windows—everything's organized and ready to use.
+                                        </small>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Enhanced Comparison Table -->
+                        <div class="mt-4 border rounded-3 overflow-hidden">
+                            <div class="bg-light px-3 py-2 border-bottom">
+                                <h6 class="mb-0 text-center">How DocWise Compares</h6>
+                            </div>
+                            <table class="table table-borderless mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th class="w-25"></th>
+                                        <th class="text-center text-success">DocWise</th>
+                                        <th class="text-center">ChatGPT & Similar Tools</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Document Processing</strong></td>
+                                        <td class="text-center text-success"><i class="fas fa-check-circle"></i> Full document analysis</td>
+                                        <td class="text-center text-muted">Limited context window</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Study Materials</strong></td>
+                                        <td class="text-center text-success"><i class="fas fa-check-circle"></i> Structured flashcards & quizzes</td>
+                                        <td class="text-center text-muted">Text-based responses only</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Academic Focus</strong></td>
+                                        <td class="text-center text-success"><i class="fas fa-check-circle"></i> Learning-optimized</td>
+                                        <td class="text-center text-muted">General-purpose</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Export Formats</strong></td>
+                                        <td class="text-center text-success"><i class="fas fa-check-circle"></i> PDF/Word downloads</td>
+                                        <td class="text-center text-muted">Copy-paste only</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Always Free</strong></td>
+                                        <td class="text-center text-success"><i class="fas fa-check-circle"></i> 100% Free</td>
+                                        <td class="text-center text-muted">Premium features locked</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <!-- Recognition Box -->
+                        <div class="mt-4 p-3 bg-primary bg-opacity-5 border border-primary border-opacity-25 rounded-3">
+                            <div class="d-flex align-items-start">
+                                <div class="bg-primary bg-opacity-10 text-primary rounded-circle p-2 me-3 flex-shrink-0">
+                                    <i class="fas fa-heart fa-sm"></i>
+                                </div>
+                                <div>
+                                    <h6 class="mb-1 text-primary">Powered by Industry Leaders</h6>
+                                    <p class="mb-0 small">
+                                        DocWise leverages advanced AI models from OpenAI and other cutting-edge providers. 
+                                        We're grateful to stand on the shoulders of these giants while building tools specifically 
+                                        designed to make your learning more effective and efficient.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-4 pt-3">
+                        <a href="/" class="btn btn-primary px-4">
+                            <i class="fas fa-arrow-left me-2"></i> Back to Home
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+<div class="mb-4">
+    <h5 class="fw-bold">Built on Great Foundations, Designed for Better Learning</h5>
+    <p>DocWise is powered by cutting-edge AI technology, including models from <strong>OpenAI</strong> and other leading providers. While we're grateful for these amazing foundational tools, we've built something specifically for <strong>document-driven learning</strong> that goes far beyond general-purpose chatbots.</p>
+    
+    <div class="row g-4 mt-3">
+        <!-- Card 1 -->
+        <div class="col-md-6">
+            <div class="p-3 border rounded-3 h-100 bg-light">
+                <div class="d-flex align-items-center mb-2">
+                    <div class="bg-success bg-opacity-10 text-success rounded-circle p-2 me-3">
+                        <i class="fas fa-file-alt fa-lg"></i>
+                    </div>
+                    <h6 class="mb-0">Document-Specific Analysis</h6>
+                </div>
+                <p class="mb-0">
+                    <small>
+                        While ChatGPT excels at conversation, FlashMind specializes in analyzing <strong>your actual documents</strong> to generate 
+                        summaries, flashcards, and questions tailored to your material's specific context and content.
+                    </small>
+                </p>
+            </div>
+        </div>
+        
+        <!-- Card 2 -->
+        <div class="col-md-6">
+            <div class="p-3 border rounded-3 h-100 bg-light">
+                <div class="d-flex align-items-center mb-2">
+                    <div class="bg-success bg-opacity-10 text-success rounded-circle p-2 me-3">
+                        <i class="fas fa-graduation-cap fa-lg"></i>
+                    </div>
+                    <h6 class="mb-0">Academic-First Design</h6>
+                </div>
+                <p class="mb-0">
+                    <small>
+                        Built specifically for <strong>students and researchers</strong>. Every feature is optimized for learning: 
+                        spaced repetition flashcards, academic-style summaries, and exam-focused practice questions.
+                    </small>
+                </p>
+            </div>
+        </div>
+        
+        <!-- Card 3 -->
+        <div class="col-md-6">
+            <div class="p-3 border rounded-3 h-100 bg-light">
+                <div class="d-flex align-items-center mb-2">
+                    <div class="bg-success bg-opacity-10 text-success rounded-circle p-2 me-3">
+                        <i class="fas fa-play-circle fa-lg"></i>
+                    </div>
+                    <h6 class="mb-0">Interactive Study Tools</h6>
+                </div>
+                <p class="mb-0">
+                    <small>
+                        Go beyond text responses with <strong>interactive flashcards</strong>, self-testing quizzes, and navigable summaries. 
+                        Active recall and spaced repetition beat passive Q&A every time.
+                    </small>
+                </p>
+            </div>
+        </div>
+        
+        <!-- Card 4 -->
+        <div class="col-md-6">
+            <div class="p-3 border rounded-3 h-100 bg-light">
+                <div class="d-flex align-items-center mb-2">
+                    <div class="bg-success bg-opacity-10 text-success rounded-circle p-2 me-3">
+                        <i class="fas fa-download fa-lg"></i>
+                    </div>
+                    <h6 class="mb-0">Study-Ready Exports</h6>
+                </div>
+                <p class="mb-0">
+                    <small>
+                        Get professionally formatted <strong>Word/PDF downloads</strong> of your study materials. 
+                        No more copying and pasting from chat windows—everything's organized and ready to use.
+                    </small>
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Enhanced Comparison Table -->
+    <div class="mt-4 border rounded-3 overflow-hidden">
+        <div class="bg-light px-3 py-2 border-bottom">
+            <h6 class="mb-0 text-center">How FlashMind Compares</h6>
+        </div>
+        <table class="table table-borderless mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th class="w-25"></th>
+                    <th class="text-center text-success">FlashMind</th>
+                    <th class="text-center">ChatGPT & Similar Tools</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Document Processing</strong></td>
+                    <td class="text-center text-success"><i class="fas fa-check-circle"></i> Full document analysis</td>
+                    <td class="text-center text-muted">Limited context window</td>
+                </tr>
+                <tr>
+                    <td><strong>Study Materials</strong></td>
+                    <td class="text-center text-success"><i class="fas fa-check-circle"></i> Structured flashcards & quizzes</td>
+                    <td class="text-center text-muted">Text-based responses only</td>
+                </tr>
+                <tr>
+                    <td><strong>Academic Focus</strong></td>
+                    <td class="text-center text-success"><i class="fas fa-check-circle"></i> Learning-optimized</td>
+                    <td class="text-center text-muted">General-purpose</td>
+                </tr>
+                <tr>
+                    <td><strong>Export Formats</strong></td>
+                    <td class="text-center text-success"><i class="fas fa-check-circle"></i> PDF/Word downloads</td>
+                    <td class="text-center text-muted">Copy-paste only</td>
+                </tr>
+                <tr>
+                    <td><strong>Always Free</strong></td>
+                    <td class="text-center text-success"><i class="fas fa-check-circle"></i> 100% Free</td>
+                    <td class="text-center text-muted">Premium features locked</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    
+    <!-- Recognition Box -->
+    <div class="mt-4 p-3 bg-primary bg-opacity-5 border border-primary border-opacity-25 rounded-3">
+        <div class="d-flex align-items-start">
+            <div class="bg-primary bg-opacity-10 text-primary rounded-circle p-2 me-3 flex-shrink-0">
+                <i class="fas fa-heart fa-sm"></i>
+            </div>
+            <div>
+                <h6 class="mb-1 text-primary">Powered by Industry Leaders</h6>
+                <p class="mb-0 small">
+                    DocWise leverages advanced AI models from OpenAI and other cutting-edge providers. 
+                    We're grateful to stand on the shoulders of these giants while building tools specifically 
+                    designed to make your learning more effective and efficient.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>

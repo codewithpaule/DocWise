@@ -1,0 +1,364 @@
+<!-- results.html -->
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+.flashcard-container {
+    perspective: 1000px;
+    height: 300px;
+}
+
+.flashcard {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    border-radius: 10px;
+}
+
+.flashcard.flipped {
+    transform: rotateY(180deg);
+}
+
+.flashcard-front, .flashcard-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    border-radius: 10px;
+    background: white;
+}
+
+.flashcard-back {
+    transform: rotateY(180deg);
+}
+
+.flip-animation {
+    animation: flip 0.6s;
+}
+
+.flashcard-container {
+    perspective: 1000px;
+    height: 300px;
+    margin-bottom: 20px;
+}
+
+.flashcard {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.8s;
+    cursor: pointer;
+}
+
+.flashcard.flipped {
+    transform: rotateY(180deg);
+}
+
+.flashcard-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    background: white;
+}
+
+.flashcard-back {
+    transform: rotateY(180deg);
+}
+
+@keyframes flip {
+    from { transform: rotateY(0deg); }
+    to { transform: rotateY(180deg); }
+}
+</style>
+<div class="container my-5">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <h2 class="fw-bold mb-0">Your Study Materials</h2>
+                <div class="btn-group">
+                    {% if downloads.docx %}
+                    <a href="{% url 'download_file' doc.id 'docx' %}" class="btn btn-outline-primary">
+                        <i class="fas fa-file-word me-2"></i> Download Word
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+            <hr>
+        </div>
+    </div>
+    
+    <!-- Document type specific header -->
+    <div class="alert alert-info">
+        <i class="fas fa-info-circle me-2"></i>
+        You're viewing materials generated from a <strong>{{ material_type_display }}</strong> document.
+        {% if doc.material_type == 'research' %}
+        Special research enhancements are included below.
+        {% endif %}
+    </div>
+    
+    <!-- Main content sections -->
+    <div class="row">
+        <!-- Summary Section -->
+        <div class="col-lg-12 mb-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">
+                        <i class="fas fa-file-alt me-2"></i> Document Summary
+                    </h5>
+                </div>
+                <div class="card-body">
+                    {% if contents.summary %}
+                    <div class="p-3 bg-light rounded-3 mb-3">
+                        <h6 class="fw-bold">Overview</h6>
+                        <p>{{ contents.summary.content.overview }}</p>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6 class="fw-bold mt-3">Key Points</h6>
+                            <ul class="list-group list-group-flush">
+                                {% for point in contents.summary.content.key_points|slice:":5" %}
+                                <li class="list-group-item">{{ point }}</li>
+                                {% endfor %}
+                                {% if contents.summary.content.key_points|length > 5 %}
+                                <li class="list-group-item text-muted">
+                                    + {{ contents.summary.content.key_points|length|add:"-5" }} more points... 
+                                    <a href="{% url 'download_file' doc.id 'docx' %}" style="text-decoration: underline; color: #6c757d;">See all in Word doc</a>
+                                </li>
+                                {% endif %}
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6 class="fw-bold mt-3">Key Terms</h6>
+                            <div class="d-flex flex-wrap gap-2">
+                                {% for term in contents.summary.content.key_terms %}
+                                <span class="badge bg-secondary">{{ term }}</span>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        
+        <!-- Research Enhancements (only for research papers) -->
+        {% if doc.material_type == 'research' and contents.research_enhancements %}
+        <div class="col-lg-12 mb-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-microscope me-2"></i> Research Enhancements
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6>Key Strengths</h6>
+                            <ul class="list-group">
+                                {% for strength in contents.research_enhancements.content.strengths %}
+                                <li class="list-group-item">{{ strength }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Suggested Improvements</h6>
+                            <ul class="list-group">
+                                {% for improvement in contents.research_enhancements.content.improvements %}
+                                <li class="list-group-item">{{ improvement }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+        
+        <!-- Flashcards Section -->
+        <div class="col-lg-6 mb-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">
+                        <i class="fas fa-layer-group me-2"></i> Flashcards
+                    </h5>
+                </div>
+                <div class="card-body">
+                    {% if contents.flashcards %}
+                    <div class="flashcard-container">
+                        <div class="flashcard" id="flashcard">
+                            <div class="flashcard-face flashcard-front">
+                                <h5 id="currentQuestion">{{ contents.flashcards.content.cards.0.question }}</h5>
+                                <small class="text-muted">{{ contents.flashcards.content.cards.0.category }}</small>
+                            </div>
+                            <div class="flashcard-face flashcard-back">
+                                <p id="currentAnswer">{{ contents.flashcards.content.cards.0.answer }}</p>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between mt-3">
+                            <button class="btn btn-outline-primary" id="prevCard">
+                                <i class="fas fa-arrow-left me-1"></i> Previous
+                            </button>
+                            <span class="align-self-center" id="cardCounter">Card 1 of {{ contents.flashcards.content.cards|length }}</span>
+                            <button class="btn btn-outline-primary" id="nextCard">
+                                Next <i class="fas fa-arrow-right ms-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        
+        <!-- Practice Questions Section -->
+        <div class="col-lg-6 mb-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">
+                        <i class="fas fa-question-circle me-2"></i> Practice Questions
+                    </h5>
+                </div>
+                <div class="card-body">
+                    {% if contents.questions %}
+                    <div class="accordion" id="questionsAccordion">
+                        {% for question in contents.questions.content.questions %}
+                        <div class="accordion-item mb-2">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button {% if not forloop.first %}collapsed{% endif %}" 
+                                        type="button" data-bs-toggle="collapse" 
+                                        data-bs-target="#question{{ forloop.counter }}">
+                                    {{ question.question }}
+                                    <span class="badge bg-secondary ms-2">{{ question.difficulty }}</span>
+                                </button>
+                            </h2>
+                            <div id="question{{ forloop.counter }}" 
+                                 class="accordion-collapse collapse {% if forloop.first %}show{% endif %}" 
+                                 data-bs-parent="#questionsAccordion">
+                                <div class="accordion-body">
+                                    {% if question.type == "multiple_choice" %}
+                                    <p><strong>Options:</strong></p>
+                                    <ol>
+                                        {% for option in question.options %}
+                                        <li>{{ option }}</li>
+                                        {% endfor %}
+                                    </ol>
+                                    {% endif %}
+                                    <p><strong>Answer:</strong> {{ question.answer }}</p>
+                                    {% if question.explanation %}
+                                    <div class="alert alert-info mt-2">
+                                        <strong>Explanation:</strong> {{ question.explanation }}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialize flashcards if they exist
+    const flashcardSection = document.querySelector('.flashcard-container');
+    if (!flashcardSection) return;
+    
+    const flashcards = JSON.parse('{{ contents.flashcards.content.cards|escapejs }}');
+    let currentCardIndex = 0;
+    const flashcardElement = document.getElementById('flashcard');
+    
+    function updateCard() {
+        document.getElementById('currentQuestion').textContent = flashcards[currentCardIndex].question;
+        document.getElementById('currentAnswer').textContent = flashcards[currentCardIndex].answer;
+        document.getElementById('cardCounter').textContent = `Card ${currentCardIndex + 1} of ${flashcards.length}`;
+        
+        // Reset to front view when changing cards
+        flashcardElement.classList.remove('flipped');
+        
+        // Disable/enable navigation buttons
+        document.getElementById('prevCard').disabled = currentCardIndex === 0;
+        document.getElementById('nextCard').disabled = currentCardIndex === flashcards.length - 1;
+    }
+    
+    function flipCard() {
+        flashcardElement.classList.toggle('flipped');
+    }
+    
+    function nextCard() {
+        if (currentCardIndex < flashcards.length - 1) {
+            currentCardIndex++;
+            updateCard();
+        }
+    }
+    
+    function previousCard() {
+        if (currentCardIndex > 0) {
+            currentCardIndex--;
+            updateCard();
+        }
+    }
+    
+    // Set up event listeners
+    document.querySelectorAll('.flip-btn').forEach(btn => {
+        btn.addEventListener('click', flipCard);
+    });
+    
+    document.getElementById('nextCard').addEventListener('click', nextCard);
+    document.getElementById('prevCard').addEventListener('click', previousCard);
+    
+    // Keyboard navigation
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'ArrowRight') nextCard();
+        if (e.key === 'ArrowLeft') previousCard();
+        if (e.key === ' ' || e.key === 'Spacebar') flipCard();
+    });
+    
+    // Initialize
+    updateCard();
+});
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const flashcard = document.getElementById('flashcard');
+    if (flashcard) {
+        // Click to flip
+        flashcard.addEventListener('click', function() {
+            this.classList.toggle('flipped');
+        });
+
+        // Keyboard support
+        document.addEventListener('keydown', function(e) {
+            if (e.code === 'Space') {
+                flashcard.classList.toggle('flipped');
+                e.preventDefault(); // Prevent page scroll
+            }
+        });
+    }
+});
+</script>
+
+{% endblock %}

@@ -1,0 +1,199 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow">
+                <div class="card-header bg-primary text-white py-3">
+                    <h4 class="mb-0"><i class="fas fa-cog fa-spin me-2"></i> Processing Your Document</h4>
+                </div>
+                <div class="card-body p-4">
+                    <div class="text-center mb-4">
+                        <div class="spinner-grow text-primary mb-3" style="width: 3rem; height: 3rem;" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                        <h4 id="statusMessage">📄 Analyzing your document...</h4>
+                        <div class="progress mt-4" style="height: 10px;">
+                            <div id="progressBar" class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="processing-steps">
+                        <div class="step active" id="step1">
+                            <span class="step-icon">1</span>
+                            <span class="step-text">Analyzing document</span>
+                        </div>
+                        <div class="step" id="step2">
+                            <span class="step-icon">2</span>
+                            <span class="step-text">Extracting key concepts</span>
+                        </div>
+                        <div class="step" id="step3">
+                            <span class="step-icon">3</span>
+                            <span class="step-text">Generating materials</span>
+                        </div>
+                        <div class="step" id="step4">
+                            <span class="step-icon">4</span>
+                            <span class="step-text">Finalizing output</span>
+                        </div>
+                    </div>
+                    
+                    <div id="errorContainer" class="mt-4 d-none">
+                        <div class="alert alert-danger">
+                            <i class="fas fa-exclamation-triangle me-2"></i>
+                            <span id="errorMessage"></span>
+                        </div>
+                        <button id="retryButton" class="btn btn-primary">
+                            <i class="fas fa-sync-alt me-2"></i> Try Again
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const docId = window.location.pathname.split('/')[2];
+    const statusElement = document.getElementById('statusMessage');
+    const progressBar = document.getElementById('progressBar');
+    const errorContainer = document.getElementById('errorContainer');
+    const errorMessage = document.getElementById('errorMessage');
+    const retryButton = document.getElementById('retryButton');
+    
+    // Status messages
+    const statusMessages = [
+        "📄 Analyzing your document...",
+        "🔍 Identifying key concepts...",
+        "🧠 Generating study materials...",
+        "📝 Creating summary...",
+        "❓ Preparing practice questions...",
+        "✨ Finalizing your materials...",
+        "✅ Almost done!"
+    ];
+    
+    let currentStep = 0;
+    let retryCount = 0;
+    const maxRetries = 3;
+    
+    // Start processing
+    startProcessing();
+    
+    function startProcessing() {
+        errorContainer.classList.add('d-none');
+        updateProgress();
+        generateContent();
+    }
+    
+    function updateProgress() {
+        if (currentStep < statusMessages.length - 1) {
+            currentStep++;
+            statusElement.textContent = statusMessages[currentStep];
+            progressBar.style.width = `${(currentStep / (statusMessages.length - 1)) * 100}%`;
+            
+            // Update step visualization
+            if (currentStep < 4) {
+                document.querySelectorAll('.step').forEach((step, index) => {
+                    if (index <= currentStep) {
+                        step.classList.add('active');
+                    } else {
+                        step.classList.remove('active');
+                    }
+                });
+            }
+            
+            // Continue progress animation
+            const delay = 1000 + Math.random() * 2000;
+            setTimeout(updateProgress, delay);
+        }
+    }
+    
+    function generateContent() {
+        fetch(`/generate/${docId}/`, {
+            method: 'POST',
+            headers: {
+                'X-CSRFToken': getCookie('csrftoken'),
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({})
+        })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error(`Server returned ${response.status}`);
+            }
+            return response.json();
+        })
+        .then(data => {
+            if (data.status === 'success') {
+                window.location.href = data.redirect;
+            } else {
+                throw new Error(data.message || 'Unknown error occurred');
+            }
+        })
+        .catch(error => {
+            handleError(error);
+        });
+    }
+    
+    function handleError(error) {
+        console.error("Processing error:", error);
+        
+        if (retryCount < maxRetries) {
+            retryCount++;
+            errorMessage.textContent = `${error.message} (Retry ${retryCount}/${maxRetries})`;
+            errorContainer.classList.remove('d-none');
+        } else {
+            errorMessage.textContent = "Failed to process document. Please try again later.";
+            errorContainer.classList.remove('d-none');
+            retryButton.disabled = true;
+        }
+    }
+    
+    retryButton.addEventListener('click', function() {
+        startProcessing();
+    });
+    
+    function getCookie(name) {
+        // ... existing cookie function ...
+    }
+});
+</script>
+
+<style>
+.processing-steps {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 2rem;
+}
+.step {
+    text-align: center;
+    flex: 1;
+    position: relative;
+}
+.step-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: #dee2e6;
+    color: #6c757d;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+.step.active .step-icon {
+    background-color: #0d6efd;
+    color: white;
+}
+.step-text {
+    font-size: 0.9rem;
+    color: #6c757d;
+}
+.step.active .step-text {
+    color: #0d6efd;
+    font-weight: 500;
+}
+</style>
+{% endblock %}
